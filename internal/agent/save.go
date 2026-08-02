@@ -1060,6 +1060,12 @@ func messageForSessionIdentity(m provider.Message) provider.Message {
 	// so older builds that ignore the optional field can share the same event-
 	// log revision and append without false conflicts.
 	m.CreatedAt = 0
+	// Usage is durable token-usage metadata persisted for external trackers
+	// (e.g. Token Monitor). It is excluded from identity for the same
+	// cross-build reason: a build that does not persist usage must be able to
+	// reopen and re-save the same transcript without a spurious
+	// content-conflict rewrite.
+	m.Usage = nil
 	return m
 }
 

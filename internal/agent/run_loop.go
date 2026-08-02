@@ -239,6 +239,7 @@ func (a *Agent) runToolLoop(ctx context.Context, state *runLoopState) error {
 			ReasoningSignature: signature,
 			ToolCalls:          calls,
 			WorkDurationMs:     state.workDurationMs(),
+			Usage:              usage,
 		})
 
 		if len(calls) == 0 {
