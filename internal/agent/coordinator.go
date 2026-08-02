@@ -844,7 +844,7 @@ func (c *Coordinator) plan(ctx context.Context, input string) (string, error) {
 	c.sink.Emit(event.Event{Kind: event.Usage, Usage: usage, Pricing: c.plannerPricing, Source: event.UsageSourcePlanner, UsageSource: event.UsageSourcePlanner})
 
 	plan := text.String()
-	c.plannerSess.Add(provider.Message{Role: provider.RoleAssistant, Content: plan})
+	c.plannerSess.Add(provider.Message{Role: provider.RoleAssistant, Content: plan, Usage: usage})
 	return plan, nil
 }
 

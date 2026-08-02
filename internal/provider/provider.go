@@ -70,6 +70,12 @@ type Message struct {
 	// arguments back into the next request.
 	LocalOnly       bool                     `json:"local_only,omitempty"`
 	InterruptedTurn *InterruptedTurnRecovery `json:"interrupted_turn,omitempty"`
+	// Usage is the provider-reported token usage for this assistant turn. It is
+	// durable transcript metadata so external usage trackers (e.g. Token Monitor)
+	// can read real spend back from the session files; provider requests ignore
+	// it — every provider hand-maps its request fields and never serializes the
+	// whole Message. Sessions written before this field existed omit it.
+	Usage *Usage `json:"usage,omitempty"`
 }
 
 // InterruptedTurnRecovery is the durable, provider-excluded handoff for a turn
@@ -583,13 +589,13 @@ const (
 // the model's last reported choices[0].finish_reason so the agent can surface
 // abnormal terminations ("length", "content_filter", "repetition_truncation").
 type Usage struct {
-	PromptTokens     int
-	CompletionTokens int
-	TotalTokens      int
-	CacheHitTokens   int    // prompt tokens served from cache
-	CacheMissTokens  int    // prompt tokens not cached
-	ReasoningTokens  int    // subset of CompletionTokens spent on chain-of-thought
-	FinishReason     string // "stop", "tool_calls", "length", "content_filter", "repetition_truncation", …
+	PromptTokens     int    `json:"promptTokens"`
+	CompletionTokens int    `json:"completionTokens"`
+	TotalTokens      int    `json:"totalTokens"`
+	CacheHitTokens   int    `json:"cacheHitTokens"`            // prompt tokens served from cache
+	CacheMissTokens  int    `json:"cacheMissTokens"`           // prompt tokens not cached
+	ReasoningTokens  int    `json:"reasoningTokens,omitempty"` // subset of CompletionTokens spent on chain-of-thought
+	FinishReason     string `json:"finishReason,omitempty"`    // "stop", "tool_calls", "length", "content_filter", "repetition_truncation", …
 }
 
 // Pricing is a provider's per-1M-token rates, used to estimate spend. Currency
